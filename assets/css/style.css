@@ -192,6 +192,11 @@ section { padding: 4.5rem 0; }
 .project-deliverables li::before {
   content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: bold;
 }
+.project-deliverables code {
+  font-family: var(--font-mono); font-size: 0.78em;
+  background: rgba(56, 189, 248, 0.1); color: #bae6fd;
+  padding: 0.08rem 0.35rem; border-radius: 4px;
+}
 .project-tech {
   display: flex; flex-wrap: wrap; gap: 0.4rem; padding-top: 1rem;
   border-top: 1px solid var(--border); margin-top: auto;
@@ -200,6 +205,43 @@ section { padding: 4.5rem 0; }
   font-size: 0.725rem; font-family: var(--font-mono); padding: 0.2rem 0.5rem;
   border-radius: 4px; background: rgba(56, 189, 248, 0.08);
   color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.tech-link {
+  background: rgba(56, 189, 248, 0.16); color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.4); font-weight: 600;
+  transition: var(--transition);
+}
+.tech-link:hover {
+  background: rgba(56, 189, 248, 0.28); color: #fff;
+}
+
+/* Featured Open-Source Project Spotlight */
+.project-card--featured {
+  border-color: rgba(56, 189, 248, 0.28);
+  background: linear-gradient(145deg, rgba(18, 24, 38, 0.85), rgba(15, 23, 42, 0.75));
+}
+.project-card--featured::before { opacity: 0.65; }
+.project-metrics {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.project-metric {
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.75rem 0.85rem;
+}
+.project-metric-val {
+  font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700;
+  color: var(--accent); display: block;
+}
+.project-metric-label {
+  font-size: 0.725rem; color: var(--text-muted); display: block; margin-top: 0.15rem;
+}
+.project-footer {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); margin-top: auto;
+}
+.project-footer .project-tech {
+  padding-top: 0; border-top: none; margin-top: 0;
 }
 
 /* Timeline */
@@ -234,7 +276,7 @@ section { padding: 4.5rem 0; }
 
 /* Certifications (Visual Split) */
 .certs-official {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: grid; grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem; margin-bottom: 2rem;
 }
 .cert-card-featured {
@@ -302,5 +344,7 @@ footer {
   .nav-links.open { display: flex; }
   .nav-toggle { display: block; }
   .dual-grid { grid-template-columns: 1fr; }
+  .certs-official { grid-template-columns: 1fr; }
+  .project-metrics { grid-template-columns: repeat(2, 1fr); }
   .timeline { padding-left: 1.5rem; }
 }

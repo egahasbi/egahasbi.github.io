@@ -1,0 +1,40 @@
+# AI agent directories & instruction files
+.agents/
+.agent/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.antigravity/
+.antigravitycli/
+.opencode/
+.omp/
+.qwen/
+.kimi/
+.grok/
+.windsurf/
+AGENTS.md
+CLAUDE.md
+CODEX.md
+GEMINI.md
+CURSOR.md
+.mcp.json
+scratch/
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
