@@ -216,6 +216,7 @@ section { padding: 4.5rem 0; }
 }
 
 /* Featured Open-Source Project Spotlight */
+.projects-grid--featured { margin-bottom: 1.5rem; }
 .project-card--featured {
   border-color: rgba(56, 189, 248, 0.28);
   background: linear-gradient(145deg, rgba(18, 24, 38, 0.85), rgba(15, 23, 42, 0.75));
@@ -242,6 +243,9 @@ section { padding: 4.5rem 0; }
 }
 .project-footer .project-tech {
   padding-top: 0; border-top: none; margin-top: 0;
+}
+.project-actions {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
 }
 
 /* Timeline */

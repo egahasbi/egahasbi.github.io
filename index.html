@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201">
 </head>
 <body>
 
@@ -58,7 +58,7 @@
           Software engineer with 5+ years specializing in Salesforce platform development and enterprise system integration. Builds production-grade solutions ranging from custom Apex, LWC, and REST APIs to resilient TypeScript/Node.js services for international clients across Singapore, Vietnam, China, and Indonesia.
         </p>
         <div class="hero-cta">
-          <a href="#personal-projects" class="btn btn-primary">View Featured Project</a>
+          <a href="#personal-projects" class="btn btn-primary">View Projects</a>
           <a href="https://linkedin.com/in/egahasbi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn Profile</a>
         </div>
         <div class="hero-stats">
@@ -79,7 +79,7 @@
       <div class="hero-visual">
         <div class="avatar-card">
           <div class="avatar-wrapper">
-            <img src="assets/img/profile.png?v=20261130" alt="Ega Hasbi Rizqullah" class="avatar-img">
+            <img src="assets/img/profile.png?v=20261201" alt="Ega Hasbi Rizqullah" class="avatar-img">
           </div>
           <div class="avatar-info">
             <h4>Ega Hasbi Rizqullah</h4>
@@ -135,6 +135,8 @@
           <div class="skill-tags">
             <span class="skill-tag">TypeScript &amp; Node.js</span>
             <span class="skill-tag">Express</span>
+            <span class="skill-tag">FastAPI &amp; Pydantic v2</span>
+            <span class="skill-tag">PHP &amp; Laravel 13</span>
             <span class="skill-tag">REST API Design</span>
             <span class="skill-tag">Custom Apex REST API</span>
             <span class="skill-tag">HMAC-SHA256 &amp; Webhooks</span>
@@ -174,6 +176,8 @@
             <span class="skill-tag">GitHub Actions CI</span>
             <span class="skill-tag">Docker &amp; Compose</span>
             <span class="skill-tag">Vitest &amp; Supertest</span>
+            <span class="skill-tag">Pytest, Ruff &amp; Mypy</span>
+            <span class="skill-tag">PHPUnit</span>
             <span class="skill-tag">Salesforce CLI (SFDX)</span>
             <span class="skill-tag">Postman &amp; Copado</span>
           </div>
@@ -182,14 +186,14 @@
     </div>
   </section>
 
-  <!-- Featured Engineering Project Section -->
+  <!-- Featured Engineering Projects Section -->
   <section id="personal-projects">
     <div class="container">
       <div class="section-head">
         <span class="section-tag">Open Source</span>
-        <h2 class="section-title">Featured Engineering Project</h2>
+        <h2 class="section-title">Featured Engineering Projects</h2>
       </div>
-      <div class="projects-grid">
+      <div class="projects-grid projects-grid--featured">
         <div class="project-card project-card--featured">
           <div>
             <div class="project-meta">
@@ -235,7 +239,100 @@
               <span class="tech-tag">Docker</span>
               <span class="tech-tag">Vitest &amp; Supertest</span>
             </div>
-            <a href="https://github.com/egahasbi/resilient-webhook-relay" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View on GitHub &rarr;</a>
+            <div class="project-actions">
+              <a href="https://github.com/egahasbi/resilient-webhook-relay" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View on GitHub &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-client">BookSpace</span>
+              <span class="project-region">Salesforce DX &middot; Experience Cloud</span>
+            </div>
+            <h3 class="project-title">BookSpace &mdash; Workspace Booking &amp; Live FX Portal</h3>
+            <p class="project-desc">Public-access Salesforce Experience Cloud workspace booking portal with live currency conversion, zero-PII slot availability, and self-service booking management.</p>
+            <ul class="project-deliverables">
+              <li>Modular Lightning Web Components (<code>bookSpaceApp</code>, <code>spaceCard</code>, <code>bookingModal</code>, <code>myBookingPanel</code>) and Apex (<code>BookSpaceController</code>, <code>BookSpaceService</code>)</li>
+              <li>Server-side Frankfurter FX API callout (<code>USD</code>/<code>IDR</code>/<code>SGD</code>) and server-validated promo rules (<code>Promo_Rule__c</code>)</li>
+              <li><code>FOR UPDATE</code> concurrency locking to prevent double-booking + Booking Code &amp; Access PIN self-service lookup/cancellation</li>
+              <li>Least-privilege Guest Permission Set (<code>BookSpace_Guest_Access</code>) and Apex tests with <code>HttpCalloutMock</code></li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-tag">Salesforce DX</span>
+              <span class="tech-tag">LWC</span>
+              <span class="tech-tag">Apex</span>
+              <span class="tech-tag">Experience Cloud</span>
+              <span class="tech-tag">REST Callout</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://mindful-wolf-3xz8x3-dev-ed.trailblaze.my.site.com/workspacebooking/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo &rarr;</a>
+              <a href="https://github.com/egahasbi/workspace-booking" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-client">async-recon-api</span>
+              <span class="project-region">Python &middot; FastAPI Async</span>
+            </div>
+            <h3 class="project-title">Async Transaction &amp; Invoice Reconciliation Engine</h3>
+            <p class="project-desc">Production-grade Python async pipeline for batch CRM/order-to-settlement reconciliation with non-blocking cooperative chunk processing, SSE progress tracking, and streaming exports.</p>
+            <ul class="project-deliverables">
+              <li><code>202 Accepted</code> JSON &amp; multipart CSV ingestion with DB-enforced <code>idempotency_key</code> deduplication (<code>SQLite</code>/<code>PostgreSQL 16</code> + Alembic)</li>
+              <li>Bounded <code>asyncio.Queue</code> + <code>asyncio.Semaphore</code> worker pool with cooperative chunk yielding (<code>p50=1.02ms</code>, <code>p95=1.74ms</code> <code>/health</code> latency under a <code>20,000</code>-row background job)</li>
+              <li>Real-time SSE progress stream (<code>/stream</code>) and constant-memory streaming CSV discrepancy export (<code>yield_per=500</code>)</li>
+              <li>Passing GitHub Actions CI (<code>ruff</code>, strict <code>mypy</code>, <code>pytest</code>) and reproducible benchmark (<code>1,074,379 rows/sec</code> chunked diffing on <code>10,000</code> records)</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">FastAPI</span>
+              <span class="tech-tag">Pydantic v2</span>
+              <span class="tech-tag">SQLAlchemy 2.0</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Docker</span>
+              <span class="tech-tag">Pytest</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/egahasbi/async-recon-api" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-client">Courier API</span>
+              <span class="project-region">PHP &middot; Laravel 13 REST API</span>
+            </div>
+            <h3 class="project-title">Courier API</h3>
+            <p class="project-desc">RESTful Courier Management API built with Laravel 13, clean request validation, resource serialization, and automated feature test coverage.</p>
+            <ul class="project-deliverables">
+              <li>Full CRUD REST endpoints (<code>/api/couriers</code>) with pagination, multi-token name search, level filtering, and configurable sorting</li>
+              <li><code>FormRequest</code> validation, <code>CourierResource</code> JSON transformers, <code>VehicleType</code> enum, and Factory/Seeder (<code>20</code> seeded records)</li>
+              <li>Covered by <code>11</code> automated PHPUnit 12 feature tests (<code>CourierApiTest</code>) and formatted with Laravel Pint</li>
+            </ul>
+          </div>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-tag">PHP 8.3+</span>
+              <span class="tech-tag">Laravel 13</span>
+              <span class="tech-tag">REST API</span>
+              <span class="tech-tag">SQLite / MySQL</span>
+              <span class="tech-tag">PHPUnit 12</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/egahasbi/courier-api" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub &rarr;</a>
+            </div>
           </div>
         </div>
       </div>
@@ -526,6 +623,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261130"></script>
+  <script src="assets/js/main.js?v=20261201"></script>
 </body>
 </html>
