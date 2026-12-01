@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261201f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201g">
 </head>
 <body>
 
@@ -194,39 +194,45 @@
       </div>
       <div class="projects-grid projects-grid--stack">
         <div class="project-card project-card--featured">
-          <div>
-            <div class="project-meta">
-              <span class="project-client">Resilient Webhook &amp; Event Sync Relay</span>
-              <span class="project-region">Salesforce &harr; Microservice</span>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-client">Resilient Webhook &amp; Event Sync Relay</span>
+                <span class="project-region">Salesforce &harr; Microservice</span>
+              </div>
+              <h3 class="project-title">CRM-to-Microservice Event Middleware with Outbox Idempotency &amp; DLQ Replay</h3>
+              <p class="project-desc">
+                Production-grade TypeScript monorepo bridging CRM/Salesforce events (Platform Events &amp; Outbound Webhooks) and external microservices with cryptographic verification, atomic deduplication, backpressure control, circuit breaking, and real-time Dead-Letter Queue (DLQ) replay.
+              </p>
+              <div class="project-metrics">
+                <div class="project-metric">
+                  <span class="project-metric-val">598.1 req/s</span>
+                  <span class="project-metric-label">Ingest throughput (bench)</span>
+                </div>
+                <div class="project-metric">
+                  <span class="project-metric-val">353.4 ev/s</span>
+                  <span class="project-metric-label">E2E delivery (p50 206ms)</span>
+                </div>
+                <div class="project-metric">
+                  <span class="project-metric-val">0 duplicates</span>
+                  <span class="project-metric-label">100% idempotency suppression</span>
+                </div>
+                <div class="project-metric">
+                  <span class="project-metric-val">100% DLQ</span>
+                  <span class="project-metric-label">Batch replay recovery &amp; CI</span>
+                </div>
+              </div>
+              <ul class="project-deliverables">
+                <li>Raw-body <code>HMAC-SHA256</code> verification with <code>300s</code> replay window (<code>crypto.timingSafeEqual</code>) and Apex publisher (<code>WebhookEventPublisher.cls</code>)</li>
+                <li>Transactional outbox with <code>UNIQUE idempotency_key</code> supporting zero-config SQLite (WAL) and PostgreSQL (<code>FOR UPDATE SKIP LOCKED</code>)</li>
+                <li>Token-bucket rate limiter, <code>CLOSED</code>/<code>OPEN</code>/<code>HALF_OPEN</code> circuit breaker, and exponential backoff with full jitter</li>
+                <li>React + SSE live observability console with payload/attempt inspector, 5-mode fault simulator, and batch DLQ replay</li>
+              </ul>
             </div>
-            <h3 class="project-title">CRM-to-Microservice Event Middleware with Outbox Idempotency &amp; DLQ Replay</h3>
-            <p class="project-desc">
-              Production-grade TypeScript monorepo bridging CRM/Salesforce events (Platform Events &amp; Outbound Webhooks) and external microservices with cryptographic verification, atomic deduplication, backpressure control, circuit breaking, and real-time Dead-Letter Queue (DLQ) replay.
-            </p>
-            <div class="project-metrics">
-              <div class="project-metric">
-                <span class="project-metric-val">598.1 req/s</span>
-                <span class="project-metric-label">Ingest throughput (bench)</span>
-              </div>
-              <div class="project-metric">
-                <span class="project-metric-val">353.4 ev/s</span>
-                <span class="project-metric-label">E2E delivery (p50 206ms)</span>
-              </div>
-              <div class="project-metric">
-                <span class="project-metric-val">0 duplicates</span>
-                <span class="project-metric-label">100% idempotency suppression</span>
-              </div>
-              <div class="project-metric">
-                <span class="project-metric-val">100% DLQ</span>
-                <span class="project-metric-label">Batch replay recovery &amp; CI</span>
-              </div>
-            </div>
-            <ul class="project-deliverables">
-              <li>Raw-body <code>HMAC-SHA256</code> verification with <code>300s</code> replay window (<code>crypto.timingSafeEqual</code>) and Apex publisher (<code>WebhookEventPublisher.cls</code>)</li>
-              <li>Transactional outbox with <code>UNIQUE idempotency_key</code> supporting zero-config SQLite (WAL) and PostgreSQL (<code>FOR UPDATE SKIP LOCKED</code>)</li>
-              <li>Token-bucket rate limiter, <code>CLOSED</code>/<code>OPEN</code>/<code>HALF_OPEN</code> circuit breaker, and exponential backoff with full jitter</li>
-              <li>React + SSE live observability console with payload/attempt inspector, 5-mode fault simulator, and batch DLQ replay</li>
-            </ul>
+            <button type="button" class="project-preview" aria-label="Zoom screenshot of Resilient Webhook &amp; Event Sync Relay live dashboard">
+              <img src="assets/img/projects/resilient-webhook-relay.png" alt="Resilient Webhook &amp; Event Sync Relay live dashboard" loading="lazy">
+              <span class="project-preview-cue">Click to zoom</span>
+            </button>
           </div>
           <div class="project-footer">
             <div class="project-tech">
@@ -247,19 +253,25 @@
         </div>
 
         <div class="project-card">
-          <div>
-            <div class="project-meta">
-              <span class="project-client">BookSpace</span>
-              <span class="project-region">Salesforce DX &middot; Experience Cloud</span>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-client">BookSpace</span>
+                <span class="project-region">Salesforce DX &middot; Experience Cloud</span>
+              </div>
+              <h3 class="project-title">Workspace Booking &amp; Live FX Portal</h3>
+              <p class="project-desc">Public-access Salesforce Experience Cloud workspace booking portal with live currency conversion, zero-PII slot availability, and self-service booking management.</p>
+              <ul class="project-deliverables">
+                <li>Modular Lightning Web Components (<code>bookSpaceApp</code>, <code>spaceCard</code>, <code>bookingModal</code>, <code>myBookingPanel</code>) and Apex (<code>BookSpaceController</code>, <code>BookSpaceService</code>)</li>
+                <li>Server-side Frankfurter FX API callout (<code>USD</code>/<code>IDR</code>/<code>SGD</code>) and server-validated promo rules (<code>Promo_Rule__c</code>)</li>
+                <li><code>FOR UPDATE</code> concurrency locking to prevent double-booking + Booking Code &amp; Access PIN self-service lookup/cancellation</li>
+                <li>Least-privilege Guest Permission Set (<code>BookSpace_Guest_Access</code>) and Apex tests with <code>HttpCalloutMock</code></li>
+              </ul>
             </div>
-            <h3 class="project-title">Workspace Booking &amp; Live FX Portal</h3>
-            <p class="project-desc">Public-access Salesforce Experience Cloud workspace booking portal with live currency conversion, zero-PII slot availability, and self-service booking management.</p>
-            <ul class="project-deliverables">
-              <li>Modular Lightning Web Components (<code>bookSpaceApp</code>, <code>spaceCard</code>, <code>bookingModal</code>, <code>myBookingPanel</code>) and Apex (<code>BookSpaceController</code>, <code>BookSpaceService</code>)</li>
-              <li>Server-side Frankfurter FX API callout (<code>USD</code>/<code>IDR</code>/<code>SGD</code>) and server-validated promo rules (<code>Promo_Rule__c</code>)</li>
-              <li><code>FOR UPDATE</code> concurrency locking to prevent double-booking + Booking Code &amp; Access PIN self-service lookup/cancellation</li>
-              <li>Least-privilege Guest Permission Set (<code>BookSpace_Guest_Access</code>) and Apex tests with <code>HttpCalloutMock</code></li>
-            </ul>
+            <button type="button" class="project-preview" aria-label="Zoom screenshot of BookSpace Salesforce Experience Cloud portal">
+              <img src="assets/img/projects/bookspace-portal.png" alt="BookSpace Salesforce Experience Cloud portal" loading="lazy">
+              <span class="project-preview-cue">Click to zoom</span>
+            </button>
           </div>
           <div class="project-footer">
             <div class="project-tech">
@@ -277,37 +289,43 @@
         </div>
 
         <div class="project-card">
-          <div>
-            <div class="project-meta">
-              <span class="project-client">async-recon-api</span>
-              <span class="project-region">Python &middot; FastAPI Async</span>
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-client">async-recon-api</span>
+                <span class="project-region">Python &middot; FastAPI Async</span>
+              </div>
+              <h3 class="project-title">Async Transaction &amp; Invoice Reconciliation Engine</h3>
+              <p class="project-desc">Production-grade Python async pipeline for batch CRM/order-to-settlement reconciliation with non-blocking cooperative chunk processing, SSE progress tracking, and streaming exports.</p>
+              <div class="project-metrics">
+                <div class="project-metric">
+                  <span class="project-metric-val">1.07M rows/s</span>
+                  <span class="project-metric-label">Chunked diffing (10k rows)</span>
+                </div>
+                <div class="project-metric">
+                  <span class="project-metric-val">1.02 ms</span>
+                  <span class="project-metric-label">/health p50 under 20k job</span>
+                </div>
+                <div class="project-metric">
+                  <span class="project-metric-val">1.74 ms</span>
+                  <span class="project-metric-label">/health p95 (387 probes)</span>
+                </div>
+                <div class="project-metric">
+                  <span class="project-metric-val">CI Passing</span>
+                  <span class="project-metric-label">Ruff + strict Mypy + Pytest</span>
+                </div>
+              </div>
+              <ul class="project-deliverables">
+                <li><code>202 Accepted</code> JSON &amp; multipart CSV ingestion with DB-enforced <code>idempotency_key</code> deduplication (<code>SQLite</code>/<code>PostgreSQL 16</code> + Alembic)</li>
+                <li>Bounded <code>asyncio.Queue</code> + <code>asyncio.Semaphore</code> worker pool with cooperative chunk yielding (<code>p50=1.02ms</code>, <code>p95=1.74ms</code> <code>/health</code> latency under a <code>20,000</code>-row background job)</li>
+                <li>Real-time SSE progress stream (<code>/stream</code>) and constant-memory streaming CSV discrepancy export (<code>yield_per=500</code>)</li>
+                <li>Passing GitHub Actions CI (<code>ruff</code>, strict <code>mypy</code>, <code>pytest</code>) and reproducible benchmark (<code>1,074,379 rows/sec</code> chunked diffing on <code>10,000</code> records)</li>
+              </ul>
             </div>
-            <h3 class="project-title">Async Transaction &amp; Invoice Reconciliation Engine</h3>
-            <p class="project-desc">Production-grade Python async pipeline for batch CRM/order-to-settlement reconciliation with non-blocking cooperative chunk processing, SSE progress tracking, and streaming exports.</p>
-            <div class="project-metrics">
-              <div class="project-metric">
-                <span class="project-metric-val">1.07M rows/s</span>
-                <span class="project-metric-label">Chunked diffing (10k rows)</span>
-              </div>
-              <div class="project-metric">
-                <span class="project-metric-val">1.02 ms</span>
-                <span class="project-metric-label">/health p50 under 20k job</span>
-              </div>
-              <div class="project-metric">
-                <span class="project-metric-val">1.74 ms</span>
-                <span class="project-metric-label">/health p95 (387 probes)</span>
-              </div>
-              <div class="project-metric">
-                <span class="project-metric-val">CI Passing</span>
-                <span class="project-metric-label">Ruff + strict Mypy + Pytest</span>
-              </div>
-            </div>
-            <ul class="project-deliverables">
-              <li><code>202 Accepted</code> JSON &amp; multipart CSV ingestion with DB-enforced <code>idempotency_key</code> deduplication (<code>SQLite</code>/<code>PostgreSQL 16</code> + Alembic)</li>
-              <li>Bounded <code>asyncio.Queue</code> + <code>asyncio.Semaphore</code> worker pool with cooperative chunk yielding (<code>p50=1.02ms</code>, <code>p95=1.74ms</code> <code>/health</code> latency under a <code>20,000</code>-row background job)</li>
-              <li>Real-time SSE progress stream (<code>/stream</code>) and constant-memory streaming CSV discrepancy export (<code>yield_per=500</code>)</li>
-              <li>Passing GitHub Actions CI (<code>ruff</code>, strict <code>mypy</code>, <code>pytest</code>) and reproducible benchmark (<code>1,074,379 rows/sec</code> chunked diffing on <code>10,000</code> records)</li>
-            </ul>
+            <button type="button" class="project-preview" aria-label="Zoom screenshot of Async Reconciliation Engine live console">
+              <img src="assets/img/projects/async-recon-api.png" alt="Async Reconciliation Engine live console" loading="lazy">
+              <span class="project-preview-cue">Click to zoom</span>
+            </button>
           </div>
           <div class="project-footer">
             <div class="project-tech">
@@ -614,6 +632,16 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261201f"></script>
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project screenshot preview">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js?v=20261201g"></script>
 </body>
 </html>
