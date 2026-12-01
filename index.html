@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261201b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261201c">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
       <div class="hero-visual">
         <div class="avatar-card">
           <div class="avatar-wrapper">
-            <img src="assets/img/profile.png?v=20261201" alt="Ega Hasbi Rizqullah" class="avatar-img">
+            <img src="assets/img/profile.png?v=20261201c" alt="Ega Hasbi Rizqullah" class="avatar-img">
           </div>
           <div class="avatar-info">
             <h4>Ega Hasbi Rizqullah</h4>
@@ -193,7 +193,7 @@
         <span class="section-tag">Open Source</span>
         <h2 class="section-title">Featured Engineering Projects</h2>
       </div>
-      <div class="projects-grid projects-grid--featured">
+      <div class="projects-grid projects-grid--stack">
         <div class="project-card project-card--featured">
           <div>
             <div class="project-meta">
@@ -244,9 +244,7 @@
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="projects-grid">
         <div class="project-card">
           <div>
             <div class="project-meta">
@@ -285,6 +283,24 @@
             </div>
             <h3 class="project-title">Async Transaction &amp; Invoice Reconciliation Engine</h3>
             <p class="project-desc">Production-grade Python async pipeline for batch CRM/order-to-settlement reconciliation with non-blocking cooperative chunk processing, SSE progress tracking, and streaming exports.</p>
+            <div class="project-metrics">
+              <div class="project-metric">
+                <span class="project-metric-val">1.07M rows/s</span>
+                <span class="project-metric-label">Chunked diffing (10k rows)</span>
+              </div>
+              <div class="project-metric">
+                <span class="project-metric-val">1.02 ms</span>
+                <span class="project-metric-label">/health p50 under 20k job</span>
+              </div>
+              <div class="project-metric">
+                <span class="project-metric-val">1.74 ms</span>
+                <span class="project-metric-label">/health p95 (387 probes)</span>
+              </div>
+              <div class="project-metric">
+                <span class="project-metric-val">CI Passing</span>
+                <span class="project-metric-label">Ruff + strict Mypy + Pytest</span>
+              </div>
+            </div>
             <ul class="project-deliverables">
               <li><code>202 Accepted</code> JSON &amp; multipart CSV ingestion with DB-enforced <code>idempotency_key</code> deduplication (<code>SQLite</code>/<code>PostgreSQL 16</code> + Alembic)</li>
               <li>Bounded <code>asyncio.Queue</code> + <code>asyncio.Semaphore</code> worker pool with cooperative chunk yielding (<code>p50=1.02ms</code>, <code>p95=1.74ms</code> <code>/health</code> latency under a <code>20,000</code>-row background job)</li>
@@ -623,6 +639,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261201b"></script>
+  <script src="assets/js/main.js?v=20261201c"></script>
 </body>
 </html>
