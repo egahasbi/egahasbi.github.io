@@ -436,6 +436,11 @@ summary:focus-visible,
   flex-wrap: wrap;
 }
 
+/* Tighter than .btn so all five actions fit one row on desktop */
+.hero-cta .btn {
+  padding-inline: 0.85rem;
+}
+
 .print-only {
   display: none;
 }
@@ -1407,6 +1412,26 @@ section[id] {
   font-size: 0.88rem;
   color: var(--text-muted);
   line-height: 1.6;
+}
+
+.edu-metrics {
+  margin: 1rem 0;
+}
+
+/* Pointer from the projects to the hardware final project */
+.projects-more {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.projects-more a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.projects-more a:hover {
+  color: var(--accent-hover);
 }
 
 /* Contact Panel */
