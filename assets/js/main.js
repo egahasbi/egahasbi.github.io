@@ -1,4 +1,4 @@
-// Portfolio interactions: navigation, scroll progress, copy email, lightbox
+// Portfolio interactions: navigation, scroll progress, lightbox
 document.addEventListener('DOMContentLoaded', () => {
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
@@ -119,98 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0 });
     });
   }
-
-  // Copy email buttons (Hero & Contact) with explicit success & error states
-  const copyStatus = document.getElementById('copyStatus');
-  const copyTimers = new WeakMap();
-  let statusTimer = null;
-
-  const copyTextToClipboard = async (text) => {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
-        // Fallback below if clipboard permission is blocked
-      }
-    }
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    textarea.style.pointerEvents = 'none';
-    document.body.appendChild(textarea);
-    textarea.select();
-    let copied = false;
-    try {
-      copied = document.execCommand('copy');
-    } catch {
-      copied = false;
-    }
-    document.body.removeChild(textarea);
-    return copied;
-  };
-
-  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-    const label = btn.querySelector('.copy-label');
-    const defaultLabel = label ? label.textContent : 'Copy Email';
-
-    btn.addEventListener('click', async () => {
-      const email = btn.getAttribute('data-copy-email');
-      if (!email) return;
-
-      const ok = await copyTextToClipboard(email);
-      const prevTimer = copyTimers.get(btn);
-      if (prevTimer) window.clearTimeout(prevTimer);
-
-      if (!ok) {
-        if (label) label.textContent = 'Copy failed';
-        btn.classList.remove('is-copied');
-        btn.classList.add('is-error');
-
-        const errTimer = window.setTimeout(() => {
-          if (label) label.textContent = defaultLabel;
-          btn.classList.remove('is-error');
-          copyTimers.delete(btn);
-        }, 3000);
-        copyTimers.set(btn, errTimer);
-
-        if (copyStatus) {
-          if (statusTimer) window.clearTimeout(statusTimer);
-          copyStatus.classList.add('is-error');
-          copyStatus.textContent = `Unable to copy automatically. Email: ${email}`;
-          statusTimer = window.setTimeout(() => {
-            copyStatus.textContent = '';
-            copyStatus.classList.remove('is-error');
-            statusTimer = null;
-          }, 4000);
-        }
-        return;
-      }
-
-      if (label) label.textContent = 'Copied!';
-      btn.classList.remove('is-error');
-      btn.classList.add('is-copied');
-
-      const timer = window.setTimeout(() => {
-        if (label) label.textContent = defaultLabel;
-        btn.classList.remove('is-copied');
-        copyTimers.delete(btn);
-      }, 2000);
-      copyTimers.set(btn, timer);
-
-      if (copyStatus) {
-        if (statusTimer) window.clearTimeout(statusTimer);
-        copyStatus.classList.remove('is-error');
-        copyStatus.textContent = 'Email address copied to clipboard.';
-        statusTimer = window.setTimeout(() => {
-          copyStatus.textContent = '';
-          statusTimer = null;
-        }, 2500);
-      }
-    });
-  });
 
   // Project screenshot lightbox modal with focus trap & inert background
   const lightbox = document.getElementById('lightbox');

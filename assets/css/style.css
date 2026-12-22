@@ -17,9 +17,7 @@
   --gold-soft: #dec052;
   --mark: #ff6f6f;
   --status-open: #52d3b1;
-  --success-text: #52d3b1;
   --gn: #52d3b1;
-  --error-text: #ff8a8a;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
@@ -53,9 +51,7 @@
   --gold-soft: #70590c;
   --mark: #b4232c;
   --status-open: #0f6b60;
-  --success-text: #0f6b60;
   --gn: #1f9e85;
-  --error-text: #b4232c;
   --nav-bg: rgba(244, 247, 250, 0.9);
   --credential-bg: #fbf3d6;
   --credential-border: rgba(112, 89, 12, 0.35);
@@ -386,18 +382,6 @@ summary:focus-visible,
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-}
-
-.btn-copy.is-copied {
-  border-color: var(--status-open);
-  color: var(--success-text);
-  background: var(--bg-elevated);
-}
-
-.btn-copy.is-error {
-  border-color: var(--error-text);
-  color: var(--error-text);
-  background: var(--bg-elevated);
 }
 
 /* Hero */
@@ -1468,28 +1452,10 @@ section[id] {
   line-height: 1.6;
 }
 
-.contact-actions-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.55rem;
-}
-
 .contact-links {
   display: flex;
   gap: 0.65rem;
   flex-wrap: wrap;
-}
-
-.copy-feedback {
-  min-height: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--success-text);
-}
-
-.copy-feedback.is-error {
-  color: var(--error-text);
 }
 
 /* Footer */
@@ -1992,9 +1958,7 @@ footer {
   .certs-actions .btn,
   .experience-footer,
   .footer-top-link,
-  .contact-links,
-  .copy-feedback,
-  [data-copy-email] {
+  .contact-links {
     display: none !important;
   }
   #contact {
