@@ -57,69 +57,82 @@
   );
   document.querySelectorAll('.section-head').forEach((head) => slash.observe(head));
 
-  // GN particles leave the engineer card and fade out behind the hero text.
+  // GN particles drift up behind the whole page. While the engineer card is on
+  // screen, a third of them leave from it instead.
   let burst = () => {};
-  const hero = document.querySelector('.hero');
-  const content = hero?.querySelector('.hero-content');
-  const card = hero?.querySelector('.hero-card');
+  const content = document.querySelector('.hero-content');
+  const card = document.querySelector('.hero-card');
+  const lightbox = document.getElementById('lightbox');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
 
-  if (content && card && ctx && 'ResizeObserver' in window) {
-    canvas.className = 'hero-particles';
+  if (ctx && 'ResizeObserver' in window) {
+    canvas.className = 'gn-particles';
     canvas.setAttribute('aria-hidden', 'true');
-    hero.prepend(canvas);
+    document.body.prepend(canvas);
 
     let width = 0;
     let height = 0;
     let color = '';
-    let source = { left: 0, top: 0, width: 0, height: 0, stacked: false };
     let particles = [];
     let frame = 0;
     let last = 0;
-    let visible = false;
 
     const between = (min, max) => min + Math.random() * (max - min);
 
-    const make = () => {
+    const cardOnScreen = () => {
+      const box = card?.getBoundingClientRect();
+      return box && box.bottom > 0 && box.top < height ? box : null;
+    };
+
+    const make = (fromCard) => {
+      const box = fromCard ? cardOnScreen() : null;
+      const shared = { fromCard, size: between(1, 2.4), age: 0 };
+      if (!box) {
+        return {
+          ...shared,
+          x: between(0, width),
+          y: between(0, height),
+          vx: between(-8, 8),
+          vy: between(-28, -8),
+          life: between(5, 11),
+        };
+      }
       // Side by side: off the card's left edge. Stacked (phones): off its top edge.
-      const angle = (source.stacked ? -Math.PI / 2 : Math.PI) + between(-0.9, 0.9);
+      const stacked = content && box.top >= content.getBoundingClientRect().bottom - 4;
+      const angle = (stacked ? -Math.PI / 2 : Math.PI) + between(-0.9, 0.9);
       const speed = between(14, 48);
       return {
-        x: source.left + (source.stacked ? between(0, source.width) : 0),
-        y: source.top + (source.stacked ? 0 : between(0, source.height)),
+        ...shared,
+        x: box.left + (stacked ? between(0, box.width) : 0),
+        y: box.top + (stacked ? 0 : between(0, box.height)),
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        size: between(1, 2.4),
         life: between(4, 9),
-        age: 0,
       };
     };
 
+    // Resizing keeps the particles in place, so a phone's address bar does not make them jump.
     const layout = () => {
-      const box = hero.getBoundingClientRect();
-      const cardBox = card.getBoundingClientRect();
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      if (!width || !height) return;
       const ratio = Math.min(2, window.devicePixelRatio || 1);
-      width = box.width;
-      height = box.height;
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      source = {
-        left: cardBox.left - box.left,
-        top: cardBox.top - box.top,
-        width: cardBox.width,
-        height: cardBox.height,
-        stacked: cardBox.top >= content.getBoundingClientRect().bottom - 4,
-      };
-      // Start mid-flight so the hero is not empty at first.
-      particles = Array.from({ length: width < 768 ? 16 : 36 }, () => {
-        const p = make();
+      const count = width < 768 ? 18 : 50;
+      while (particles.length < count) {
+        // Start mid-flight so the screen is not empty at first.
+        const p = make(particles.length % 3 === 0);
         p.age = Math.random() * p.life;
-        p.x += p.vx * p.age;
-        p.y += p.vy * p.age;
-        return p;
-      });
+        if (p.fromCard) {
+          p.x += p.vx * p.age;
+          p.y += p.vy * p.age;
+        }
+        particles.push(p);
+      }
+      particles.length = count;
     };
 
     const tick = (now) => {
@@ -132,11 +145,11 @@
         p.age += delta;
         if (p.age >= p.life) {
           if (p.once) return;
-          Object.assign(p, make());
+          Object.assign(p, make(p.fromCard));
         }
         p.x += p.vx * delta;
         p.y += p.vy * delta;
-        ctx.globalAlpha = 0.6 * Math.sin((Math.PI * p.age) / p.life);
+        ctx.globalAlpha = (p.once ? 0.6 : 0.4) * Math.sin((Math.PI * p.age) / p.life);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
@@ -144,10 +157,10 @@
       frame = window.requestAnimationFrame(tick);
     };
 
-    // Runs only while motion is allowed and the hero is actually on screen.
+    // Runs only while motion is allowed, the tab is visible, and no preview is open.
     const sync = () => {
       color = window.getComputedStyle(root).getPropertyValue('--gn').trim();
-      const run = motionOn() && visible && document.visibilityState === 'visible';
+      const run = motionOn() && document.visibilityState === 'visible' && !lightbox?.classList.contains('open');
       if (run && !frame) {
         last = window.performance.now();
         frame = window.requestAnimationFrame(tick);
@@ -158,12 +171,13 @@
     };
 
     burst = () => {
+      const box = cardOnScreen();
       for (let i = 0; i < 70; i += 1) {
         const angle = between(0, Math.PI * 2);
         const speed = between(70, 240);
         particles.push({
-          x: source.left + source.width / 2 + (Math.cos(angle) * source.width) / 2,
-          y: source.top + source.height / 2 + (Math.sin(angle) * source.height) / 2,
+          x: box ? box.left + (box.width / 2) * (1 + Math.cos(angle)) : width / 2,
+          y: box ? box.top + (box.height / 2) * (1 + Math.sin(angle)) : height / 2,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           size: between(1.2, 3),
@@ -174,15 +188,13 @@
       }
     };
 
-    new ResizeObserver(layout).observe(hero);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    }).observe(hero);
+    new ResizeObserver(layout).observe(canvas);
     document.addEventListener('visibilitychange', sync);
     new MutationObserver(sync).observe(root, {
       attributeFilter: ['data-theme', 'data-motion', 'data-trans-am'],
     });
+    if (lightbox) new MutationObserver(sync).observe(lightbox, { attributeFilter: ['class'] });
+    sync();
   }
 
   // Trans-Am: click the "EHR" mark three times quickly.
